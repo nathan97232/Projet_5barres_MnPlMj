@@ -138,3 +138,20 @@ rst_prolog = """
         <br>
 
 """
+
+# --- Documentation du code Python de src/ ---
+import os
+import sys
+
+RACINE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+sys.path.insert(0, os.path.join(RACINE, "src", "five_bars_kinematics"))
+sys.path.insert(0, os.path.join(RACINE, "src", "five_bars_mujoco"))
+
+extensions += ["sphinx.ext.autodoc"]
+
+# Bibliothèques absentes lors de la génération de la doc : on les simule
+autodoc_mock_imports = [
+    "rclpy", "mujoco", "numpy", "yaml", "tkinter",
+    "std_msgs", "sensor_msgs", "geometry_msgs", "std_srvs",
+    "ament_index_python",
+]
