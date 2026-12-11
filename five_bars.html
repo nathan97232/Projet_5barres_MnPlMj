@@ -1,0 +1,327 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Système 5 barres (pantographe porte-stylo) — MuJoCo + ROS 2 Jazzy + ros2_control &mdash; Documentation MnPlMj_info_indus_tutorial 1.0.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=e898aa1c" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=05dadb3a"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=30646c52"></script>
+      <script src="_static/translations.js?v=e6b791cb"></script>
+      <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Recherche" href="search.html" />
+    <link rel="next" title="Code Python" href="code_python.html" />
+    <link rel="prev" title="Démarrage : Docker et travail en équipe" href="demarrage.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            MnPlMj_info_indus_tutorial
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="demarrage.html">Démarrage : Docker et travail en équipe</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Système 5 barres (pantographe porte-stylo) — MuJoCo + ROS 2 Jazzy + ros2_control</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#modele-et-conventions">Modèle et conventions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#geometrie-schema-vs-cao-a-lire">Géométrie : schéma vs CAO — ⚠️ à lire</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#outils-cao-src-five-bars-description-tools">Outils CAO (<code class="docutils literal notranslate"><span class="pre">src/five_bars_description/tools/</span></code>)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#architecture-ros-2">Architecture ROS 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#quick-start-docker-start-sh">Quick start (<code class="docutils literal notranslate"><span class="pre">docker/start.sh</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#utilisation-avec-docker">Utilisation avec Docker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#tests-unitaires-tdd-modeles-geometriques-direct-et-inverse">Tests unitaires (TDD) : modèles géométriques direct et inverse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#notes">Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="code_python.html">Code Python</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">MnPlMj_info_indus_tutorial</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Système 5 barres (pantographe porte-stylo) — MuJoCo + ROS 2 Jazzy + ros2_control</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/five_bars.md.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="systeme-5-barres-pantographe-porte-stylo-mujoco-ros-2-jazzy-ros2-control">
+<h1>Système 5 barres (pantographe porte-stylo) — MuJoCo + ROS 2 Jazzy + ros2_control<a class="headerlink" href="#systeme-5-barres-pantographe-porte-stylo-mujoco-ros-2-jazzy-ros2-control" title="Lien vers cette rubrique"></a></h1>
+<p>Simulation MuJoCo du système 5 barres du cours
+<a class="reference external" href="https://yguel.github.io/informatique_industrielle_avec_ROS2/p00_5_bars_system_pencil_holder_with_rpi_and_dynamixel/p50s02_mechanical_description.html">Informatique industrielle avec ROS 2</a>,
+construite à partir des modèles STEP/COLLADA du cours (<code class="docutils literal notranslate"><span class="pre">maquette-5-barres_asm.stp</span></code>, <code class="docutils literal notranslate"><span class="pre">base</span></code>, <code class="docutils literal notranslate"><span class="pre">link1..4</span></code>).</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Demande</p></th>
+<th class="head"><p>Où</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1. GUI Python + MuJoCo pour régler <code class="docutils literal notranslate"><span class="pre">q1</span></code>, <code class="docutils literal notranslate"><span class="pre">q4</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">src/five_bars_mujoco/five_bars_mujoco/direct_gui.py</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>2. Hardware interface ros2_control vers MuJoCo</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">src/five_bars_hardware/</span></code> (plugin <code class="docutils literal notranslate"><span class="pre">five_bars_hardware/MujocoTopicSystem</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p>3. Simulateur et GUI reliés par topic (le même que ros2_control)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sim_node.py</span></code>, <code class="docutils literal notranslate"><span class="pre">slider_gui_node.py</span></code>, topic <code class="docutils literal notranslate"><span class="pre">/five_bars/joint_commands</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>4. Mise à jour de l’état complet (chaîne fermée) avec MuJoCo</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">state_updater_node.py</span></code> → <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>5. Docker MuJoCo + 5 barres + Google Test</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">docker/</span></code> (<code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code>, <code class="docutils literal notranslate"><span class="pre">docker-compose.yml</span></code>, <code class="docutils literal notranslate"><span class="pre">start.sh</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>6. Tests (qui échouent) des modèles direct/inverse, vérifiés par MuJoCo headless</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">src/five_bars_kinematics/test/</span></code> + <code class="docutils literal notranslate"><span class="pre">.github/workflows/ci.yml</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<section id="modele-et-conventions">
+<h2>Modèle et conventions<a class="headerlink" href="#modele-et-conventions" title="Lien vers cette rubrique"></a></h2>
+<p><img alt="schéma" src="https://yguel.github.io/informatique_industrielle_avec_ROS2/_images/schema_cinematique.svg" /></p>
+<ul class="simple">
+<li><p>Repère <strong>R0</strong> du schéma : origine <strong>A1</strong> (moteur gauche), <code class="docutils literal notranslate"><span class="pre">x0</span></code> vers <strong>A5</strong> (moteur droit), <code class="docutils literal notranslate"><span class="pre">z0</span></code> vers le haut.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">q1</span></code></strong> = angle <strong>absolu</strong> du bras gauche A1A2 / <code class="docutils literal notranslate"><span class="pre">x0</span></code> ; <strong><code class="docutils literal notranslate"><span class="pre">q4</span></code></strong> = angle <strong>absolu</strong> du bras droit A5A4 / <code class="docutils literal notranslate"><span class="pre">x0</span></code>.
+Dans le MJCF comme dans l’URDF, la valeur des liaisons <code class="docutils literal notranslate"><span class="pre">joint_q1</span></code> / <code class="docutils literal notranslate"><span class="pre">joint_q4</span></code> <strong>est</strong> <code class="docutils literal notranslate"><span class="pre">q1</span></code> / <code class="docutils literal notranslate"><span class="pre">q4</span></code>.</p></li>
+<li><p>Pivots passifs <code class="docutils literal notranslate"><span class="pre">joint_A2</span></code> (link1→link2) et <code class="docutils literal notranslate"><span class="pre">joint_A4</span></code> (link4→link3) : angles <strong>relatifs</strong>.</p></li>
+<li><p>La boucle est fermée en <strong>A3</strong> par une contrainte MuJoCo <code class="docutils literal notranslate"><span class="pre">&lt;connect</span> <span class="pre">site1=&quot;A3_link2&quot;</span> <span class="pre">site2=&quot;A3_link3&quot;/&gt;</span></code>.</p></li>
+<li><p>Le stylo (site <code class="docutils literal notranslate"><span class="pre">pen_tip</span></code>) est fixé sur l’avant-bras gauche <code class="docutils literal notranslate"><span class="pre">link2</span></code>, <strong>décalé</strong> de A3 :
+<code class="docutils literal notranslate"><span class="pre">P</span> <span class="pre">=</span> <span class="pre">A3</span> <span class="pre">+</span> <span class="pre">pen_dx·u2</span> <span class="pre">+</span> <span class="pre">pen_dy·v2</span></code> (u2 le long de A2→A3, v2 à sa gauche).</p></li>
+</ul>
+<section id="geometrie-schema-vs-cao-a-lire">
+<h3>Géométrie : schéma vs CAO — ⚠️ à lire<a class="headerlink" href="#geometrie-schema-vs-cao-a-lire" title="Lien vers cette rubrique"></a></h3>
+<p>Toutes les cotes sont dans <strong><code class="docutils literal notranslate"><span class="pre">src/five_bars_description/config/geometry.yaml</span></code></strong> (source unique : le MJCF
+est généré à partir de ce fichier, l’URDF le lit via xacro, les tests relisent la géométrie dans le MJCF).</p>
+<p>Les cotes ont été <strong>mesurées sur la CAO</strong> (<code class="docutils literal notranslate"><span class="pre">tools/measure_cad.py</span></code>, ajustement de cercles sur les alésages) :</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>schéma du cours</p></th>
+<th class="head"><p>CAO (utilisé)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>l0 = A1A5</p></td>
+<td><p>137,98 mm</p></td>
+<td><p>137,99 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p>l1 = A1A2</p></td>
+<td><p>80 mm</p></td>
+<td><p>80,0 mm</p></td>
+</tr>
+<tr class="row-even"><td><p>l2 = A2A3</p></td>
+<td><p>146,3 mm</p></td>
+<td><p><strong>157,0 mm</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>l3 = A3A4</p></td>
+<td><p>146,3 mm</p></td>
+<td><p><strong>147,0 mm</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>l4 = A4A5</p></td>
+<td><p>80 mm</p></td>
+<td><p><strong>79,0 mm</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>stylo / A3 (repère link2)</p></td>
+<td><p>« à mesurer »</p></td>
+<td><p><strong>-16,0 mm</strong> le long de A2A3, <strong>+21,0 mm</strong> à gauche</p></td>
+</tr>
+</tbody>
+</table>
+<p>Les maillages ne se referment que sur les cotes CAO, d’où ce choix. Pour utiliser les cotes du schéma
+(ou celles mesurées sur votre robot) : éditez <code class="docutils literal notranslate"><span class="pre">geometry.yaml</span></code>, puis
+<code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">src/five_bars_description/tools/generate_models.py</span></code>.</p>
+</section>
+<section id="outils-cao-src-five-bars-description-tools">
+<h3>Outils CAO (<code class="docutils literal notranslate"><span class="pre">src/five_bars_description/tools/</span></code>)<a class="headerlink" href="#outils-cao-src-five-bars-description-tools" title="Lien vers cette rubrique"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">measure_cad.py</span> <span class="pre">&lt;dossier_dae&gt;</span></code> : mesure A1…A5, longueurs et décalage du stylo sur les <code class="docutils literal notranslate"><span class="pre">.dae</span></code> du cours.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">convert_cad.py</span> <span class="pre">&lt;dossier_dae&gt;</span> <span class="pre">meshes/</span></code> : <code class="docutils literal notranslate"><span class="pre">.dae</span></code> (repère assemblage) → <code class="docutils literal notranslate"><span class="pre">.stl</span></code> allégés dans le repère de chaque corps.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">generate_models.py</span></code> : <code class="docutils literal notranslate"><span class="pre">geometry.yaml</span></code> → <code class="docutils literal notranslate"><span class="pre">mjcf/five_bars.xml</span></code>.</p></li>
+</ul>
+<p>Les <code class="docutils literal notranslate"><span class="pre">.dae</span></code>/<code class="docutils literal notranslate"><span class="pre">.stp</span></code> sont dans le dépôt du cours : <code class="docutils literal notranslate"><span class="pre">cad/pentograph/</span></code>.</p>
+</section>
+</section>
+<section id="architecture-ros-2">
+<h2>Architecture ROS 2<a class="headerlink" href="#architecture-ros-2" title="Lien vers cette rubrique"></a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span> slider_gui ─────────┐                       (std_msgs/Float64MultiArray, data=[q1, q4] rad)
+                     ├──► /five_bars/joint_commands ──► sim_node (MuJoCo, viewer optionnel)
+ ros2_control        │                                       │
+  forward_position_controller ─► MujocoTopicSystem.write() ──┘
+                                 MujocoTopicSystem.read() ◄── /five_bars/sim/actuated_joint_states
+  joint_state_broadcaster ─► /joint_state_broadcaster/joint_states (q1, q4)
+                                       │
+                         state_updater (MuJoCo : fermeture de chaîne)
+                                       └─► /joint_states (q1, A2, q4, A4) ─► robot_state_publisher ─► TF ─► RViz
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>Hardware interface</strong> (<code class="docutils literal notranslate"><span class="pre">MujocoTopicSystem</span></code>) : 2 joints <code class="docutils literal notranslate"><span class="pre">joint_q1</span></code>, <code class="docutils literal notranslate"><span class="pre">joint_q4</span></code> ; commande <code class="docutils literal notranslate"><span class="pre">position</span></code>,
+états <code class="docutils literal notranslate"><span class="pre">position/velocity/effort</span></code>. <code class="docutils literal notranslate"><span class="pre">write()</span></code> publie sur le <strong>même topic</strong> que l’IHM, uniquement quand la
+consigne change (<code class="docutils literal notranslate"><span class="pre">publish_only_on_change</span></code>) : IHM et ros2_control cohabitent. Le nœud ROS du composant
+est celui fourni par le framework (<code class="docutils literal notranslate"><span class="pre">get_node()</span></code>), animé par le controller_manager (API ros2_control ≥ 4.3x de Jazzy).
+Pour passer au vrai robot, il suffit de remplacer la balise <code class="docutils literal notranslate"><span class="pre">&lt;hardware&gt;</span></code> de l’URDF par un driver Dynamixel.</p></li>
+<li><p><strong>state_updater</strong> : seuls <code class="docutils literal notranslate"><span class="pre">q1</span></code>, <code class="docutils literal notranslate"><span class="pre">q4</span></code> sont mesurés ; il impose ces angles dans sa propre instance du
+modèle MuJoCo et résout la fermeture en A3 (Newton sur <code class="docutils literal notranslate"><span class="pre">joint_A2</span></code>, <code class="docutils literal notranslate"><span class="pre">joint_A4</span></code> avec les jacobiennes
+<code class="docutils literal notranslate"><span class="pre">mj_jacSite</span></code>), en partant de la solution précédente (on reste sur la même branche d’assemblage), puis
+calcule les vitesses passives (<code class="docutils literal notranslate"><span class="pre">dq_p</span> <span class="pre">=</span> <span class="pre">-J_p⁺</span> <span class="pre">J_a</span> <span class="pre">dq_a</span></code>). Il marche aussi avec le robot réel.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sim_node</span></code> publie aussi la vérité terrain <code class="docutils literal notranslate"><span class="pre">/five_bars/sim/joint_states</span></code> (toutes les liaisons) et
+<code class="docutils literal notranslate"><span class="pre">/five_bars/sim/pen_position</span></code>, et offre le service <code class="docutils literal notranslate"><span class="pre">~/reset</span></code>.</p></li>
+</ul>
+</section>
+<section id="quick-start-docker-start-sh">
+<h2>Quick start (<code class="docutils literal notranslate"><span class="pre">docker/start.sh</span></code>)<a class="headerlink" href="#quick-start-docker-start-sh" title="Lien vers cette rubrique"></a></h2>
+<p>Tout ce qui concerne Docker est dans <code class="docutils literal notranslate"><span class="pre">docker/</span></code> ; les sources (<code class="docutils literal notranslate"><span class="pre">src/</span></code>) sont montées depuis <code class="docutils literal notranslate"><span class="pre">../src</span></code>.
+Le script peut être lancé depuis n’importe quel dossier :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker/start.sh<span class="w">              </span><span class="c1"># build the image the first time (~10 min), then open a shell in the container</span>
+docker/start.sh<span class="w"> </span>--rebuild<span class="w">    </span><span class="c1"># force a rebuild of the image</span>
+docker/start.sh<span class="w"> </span><span class="nb">test</span><span class="w">         </span><span class="c1"># run all tests headless (same as the CI)</span>
+docker/start.sh<span class="w"> </span>ros2<span class="w"> </span>run<span class="w"> </span>five_bars_mujoco<span class="w"> </span>direct_gui<span class="w">   </span><span class="c1"># run a single command</span>
+</pre></div>
+</div>
+<p>Inside the container, the MuJoCo standalone example (no ROS nodes involved):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>five_bars_mujoco<span class="w"> </span>direct_gui<span class="w">                 </span><span class="c1"># sliders q1 / q4 + MuJoCo 3D viewer</span>
+ros2<span class="w"> </span>run<span class="w"> </span>five_bars_mujoco<span class="w"> </span>direct_gui<span class="w"> </span>--no-viewer<span class="w">     </span><span class="c1"># sliders only (no OpenGL needed)</span>
+python3<span class="w"> </span>-m<span class="w"> </span>mujoco.viewer<span class="w"> </span>--mjcf<span class="o">=</span>/ws/install/five_bars_description/share/five_bars_description/mjcf/five_bars.xml
+<span class="w">                                                     </span><span class="c1"># raw MuJoCo viewer (Control panel &gt; act_q1 / act_q4)</span>
+</pre></div>
+</div>
+</section>
+<section id="utilisation-avec-docker">
+<h2>Utilisation avec Docker<a class="headerlink" href="#utilisation-avec-docker" title="Lien vers cette rubrique"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>xhost<span class="w"> </span>+local:docker<span class="w">                                        </span><span class="c1"># affichage X11 depuis le conteneur (Linux)</span>
+docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>docker/docker-compose.yml<span class="w"> </span>build
+docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>docker/docker-compose.yml<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>dev<span class="w">   </span><span class="c1"># shell ; ../src est monté dans /ws/src</span>
+<span class="c1"># dans le conteneur, après modification des sources :</span>
+colcon<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>install/setup.bash
+</pre></div>
+</div>
+<ol class="arabic">
+<li><p><strong>GUI directe</strong> (sans ROS) : <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">run</span> <span class="pre">five_bars_mujoco</span> <span class="pre">direct_gui</span></code></p></li>
+<li><p><strong>Simulateur + IHM par topic</strong> : <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">launch</span> <span class="pre">five_bars_bringup</span> <span class="pre">sim_gui.launch.py</span> <span class="pre">rviz:=true</span></code></p></li>
+<li><p><strong>ros2_control + simulateur</strong> :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>five_bars_bringup<span class="w"> </span>ros2_control_sim.launch.py<span class="w"> </span>gui:<span class="o">=</span><span class="nb">true</span><span class="w"> </span>rviz:<span class="o">=</span><span class="nb">true</span>
+ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>--once<span class="w"> </span>/forward_position_controller/commands<span class="w"> </span>std_msgs/msg/Float64MultiArray<span class="w"> </span><span class="s2">"{data: [2.2, 1.0]}"</span>
+</pre></div>
+</div>
+<p>Option <code class="docutils literal notranslate"><span class="pre">use_viewer:=false</span></code> pour une simulation headless.</p>
+</li>
+</ol>
+</section>
+<section id="tests-unitaires-tdd-modeles-geometriques-direct-et-inverse">
+<h2>Tests unitaires (TDD) : modèles géométriques direct et inverse<a class="headerlink" href="#tests-unitaires-tdd-modeles-geometriques-direct-et-inverse" title="Lien vers cette rubrique"></a></h2>
+<p>À implémenter :</p>
+<ul class="simple">
+<li><p>C++ : <code class="docutils literal notranslate"><span class="pre">src/five_bars_kinematics/src/kinematics.cpp</span></code> (<code class="docutils literal notranslate"><span class="pre">forwardKinematics</span></code>, <code class="docutils literal notranslate"><span class="pre">inverseKinematics</span></code>, voir le <code class="docutils literal notranslate"><span class="pre">.hpp</span></code>) ;</p></li>
+<li><p>Python : <code class="docutils literal notranslate"><span class="pre">src/five_bars_kinematics/five_bars_kinematics/kinematics.py</span></code> (<code class="docutils literal notranslate"><span class="pre">forward_kinematics</span></code>, <code class="docutils literal notranslate"><span class="pre">inverse_kinematics</span></code>).</p></li>
+</ul>
+<p>Les tests (<code class="docutils literal notranslate"><span class="pre">test_kinematics.cpp</span></code> en <strong>gtest</strong>, <code class="docutils literal notranslate"><span class="pre">test_kinematics.py</span></code> en <strong>unittest</strong>) prennent la <strong>simulation MuJoCo
+headless</strong> comme vérité terrain : consignes envoyées aux servos simulés, attente de l’équilibre, lecture du site
+<code class="docutils literal notranslate"><span class="pre">pen_tip</span></code>. Ils vérifient : position du stylo (0,1 mm), décalage du stylo, angles retrouvés par l’IK (1e-3 rad),
+atteinte de cibles d’une zone de dessin après asservissement simulé (0,5 mm), <code class="docutils literal notranslate"><span class="pre">IK∘FK</span> <span class="pre">=</span> <span class="pre">id</span></code>, cas non assemblables / inatteignables.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker/start.sh<span class="w"> </span><span class="nb">test</span><span class="w">                                     </span><span class="c1"># même chose que la CI</span>
+docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>docker/docker-compose.yml<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span><span class="nb">test</span><span class="w">  </span><span class="c1"># idem via compose (rapports JUnit dans test_results/)</span>
+<span class="c1"># ou dans le conteneur :</span>
+colcon<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--packages-select<span class="w"> </span>five_bars_kinematics<span class="w"> </span>--event-handlers<span class="w"> </span>console_direct+<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>colcon<span class="w"> </span>test-result<span class="w"> </span>--verbose
+python3<span class="w"> </span>-m<span class="w"> </span>unittest<span class="w"> </span>discover<span class="w"> </span>-s<span class="w"> </span>src/five_bars_kinematics/test<span class="w"> </span>-p<span class="w"> </span><span class="s2">"test_*.py"</span><span class="w"> </span>-v
+./build/five_bars_kinematics/test_kinematics_cpp
+</pre></div>
+</div>
+<p>État initial attendu : <strong>les tests de cinématique échouent</strong> ; seuls les tests <code class="docutils literal notranslate"><span class="pre">SimulationHarness</span></code> /
+<code class="docutils literal notranslate"><span class="pre">TestSimulationHarness</span></code> (qui valident le banc de test) et ceux de <code class="docutils literal notranslate"><span class="pre">five_bars_mujoco</span></code> passent.
+La CI GitHub (<code class="docutils literal notranslate"><span class="pre">.github/workflows/ci.yml</span></code>) construit l’image, lance tous les tests et publie le rapport JUnit :
+elle sera rouge tant que la cinématique n’est pas implémentée.</p>
+<p>La bibliothèque C de MuJoCo utilisée par gtest est celle de la roue pip <code class="docutils literal notranslate"><span class="pre">mujoco</span></code> (<code class="docutils literal notranslate"><span class="pre">cmake/FindMuJoCo.cmake</span></code>) :
+Python et C++ utilisent la même version. Pour une archive officielle, définir <code class="docutils literal notranslate"><span class="pre">MUJOCO_DIR</span></code>.</p>
+</section>
+<section id="notes">
+<h2>Notes<a class="headerlink" href="#notes" title="Lien vers cette rubrique"></a></h2>
+<ul class="simple">
+<li><p>macOS : le viewer passif MuJoCo nécessite <code class="docutils literal notranslate"><span class="pre">mjpython</span></code> à la place de <code class="docutils literal notranslate"><span class="pre">python3</span></code>.</p></li>
+<li><p>Les débattements des servos (<code class="docutils literal notranslate"><span class="pre">limits</span></code> dans <code class="docutils literal notranslate"><span class="pre">geometry.yaml</span></code>) : q1 ∈ [30°, 170°], q4 ∈ [10°, 150°].</p></li>
+<li><p>Servos simulés : actionneurs de position (kp = 8 N·m/rad, couple max 1,5 N·m comme l’AX-12A),
+consigne limitée à 6 rad/s.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="demarrage.html" class="btn btn-neutral float-left" title="Démarrage : Docker et travail en équipe" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="code_python.html" class="btn btn-neutral float-right" title="Code Python" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nathan MANUEL, Laura PAEZ, MARING Johan.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

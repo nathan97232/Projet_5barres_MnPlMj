@@ -1,0 +1,394 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code Python &mdash; Documentation MnPlMj_info_indus_tutorial 1.0.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=e898aa1c" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=05dadb3a"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=30646c52"></script>
+      <script src="_static/translations.js?v=e6b791cb"></script>
+      <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Recherche" href="search.html" />
+    <link rel="prev" title="Système 5 barres (pantographe porte-stylo) — MuJoCo + ROS 2 Jazzy + ros2_control" href="five_bars.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            MnPlMj_info_indus_tutorial
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="demarrage.html">Démarrage : Docker et travail en équipe</a></li>
+<li class="toctree-l1"><a class="reference internal" href="five_bars.html">Système 5 barres (pantographe porte-stylo) — MuJoCo + ROS 2 Jazzy + ros2_control</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Code Python</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#five_bars_kinematics.kinematics.Geometry"><code class="docutils literal notranslate"><span class="pre">Geometry</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#five_bars_kinematics.kinematics.forward_kinematics"><code class="docutils literal notranslate"><span class="pre">forward_kinematics()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#five_bars_kinematics.kinematics.inverse_kinematics"><code class="docutils literal notranslate"><span class="pre">inverse_kinematics()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#five_bars_mujoco.sim.FiveBarsGeometry"><code class="docutils literal notranslate"><span class="pre">FiveBarsGeometry</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#five_bars_mujoco.sim.FiveBarsSim"><code class="docutils literal notranslate"><span class="pre">FiveBarsSim</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#five_bars_mujoco.sim.FiveBarsSim.DEFAULT_MAX_SPEED"><code class="docutils literal notranslate"><span class="pre">FiveBarsSim.DEFAULT_MAX_SPEED</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#five_bars_mujoco.sim.FiveBarsSim.closure_velocities"><code class="docutils literal notranslate"><span class="pre">FiveBarsSim.closure_velocities()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#five_bars_mujoco.sim.FiveBarsSim.command"><code class="docutils literal notranslate"><span class="pre">FiveBarsSim.command()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#five_bars_mujoco.sim.FiveBarsSim.pen_position"><code class="docutils literal notranslate"><span class="pre">FiveBarsSim.pen_position()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#five_bars_mujoco.sim.FiveBarsSim.reset"><code class="docutils literal notranslate"><span class="pre">FiveBarsSim.reset()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#five_bars_mujoco.sim.FiveBarsSim.set_command"><code class="docutils literal notranslate"><span class="pre">FiveBarsSim.set_command()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#five_bars_mujoco.sim.FiveBarsSim.settle"><code class="docutils literal notranslate"><span class="pre">FiveBarsSim.settle()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#five_bars_mujoco.sim.FiveBarsSim.solve_closure"><code class="docutils literal notranslate"><span class="pre">FiveBarsSim.solve_closure()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#five_bars_mujoco.sim.FiveBarsSim.step"><code class="docutils literal notranslate"><span class="pre">FiveBarsSim.step()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#five_bars_mujoco.sim.configure_viewer_camera"><code class="docutils literal notranslate"><span class="pre">configure_viewer_camera()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#five_bars_mujoco.sim.default_model_path"><code class="docutils literal notranslate"><span class="pre">default_model_path()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#five_bars_mujoco.sim_node.FiveBarsSimNode"><code class="docutils literal notranslate"><span class="pre">FiveBarsSimNode</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#five_bars_mujoco.state_updater_node.StateUpdaterNode"><code class="docutils literal notranslate"><span class="pre">StateUpdaterNode</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#five_bars_mujoco.slider_gui_node.SliderGuiNode"><code class="docutils literal notranslate"><span class="pre">SliderGuiNode</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">MnPlMj_info_indus_tutorial</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Code Python</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/code_python.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-five_bars_kinematics.kinematics">
+<span id="code-python"></span><h1>Code Python<a class="headerlink" href="#module-five_bars_kinematics.kinematics" title="Lien vers cette rubrique"></a></h1>
+<p>Modèles géométriques DIRECT et INVERSE du système 5 barres — À IMPLÉMENTER.</p>
+<p>Les tests test/test_kinematics.py comparent ces fonctions à la simulation MuJoCo
+(headless). Ils ÉCHOUENT tant que les fonctions ne sont pas implémentées.</p>
+<dl>
+<dt>Conventions (schéma cinématique du cours, repère R0) :</dt><dd><ul>
+<li><p>A1 = (0, 0) : axe du moteur gauche ; A5 = (l0, 0) : axe du moteur droit ;</p></li>
+<li><p>q1 : angle ABSOLU (par rapport à x0) du bras gauche A1A2  (<a href="#id1"><span class="problematic" id="id2">|A1A2|</span></a> = l1) ;</p></li>
+<li><p>q4 : angle ABSOLU (par rapport à x0) du bras droit  A5A4  (<a href="#id3"><span class="problematic" id="id4">|A5A4|</span></a> = l4) ;</p></li>
+<li><p>avant-bras gauche A2A3 (l2), avant-bras droit A4A3 (l3), fermés en A3 ;</p></li>
+<li><dl class="simple">
+<dt>le stylo est fixé sur l’avant-bras gauche (link2), DÉCALÉ par rapport à A3 :</dt><dd><p>P = A3 + pen_dx * u2 + pen_dy * v2</p>
+</dd>
+</dl>
+<p>avec u2 = (A3 - A2) / l2 et v2 = u2 tourné de +90° (vers la gauche de A2-&gt;A3).</p>
+</li>
+<li><p>toutes les longueurs en mètres, les angles en radians.</p></li>
+</ul>
+</dd>
+<dt>Mode d’assemblage attendu (celui du robot, du schéma et de la simulation) :</dt><dd><ul class="simple">
+<li><p>modèle direct : A3 est à GAUCHE du vecteur A2-&gt;A4 (le coude A3 « vers le haut »,
+loin du bâti) ;</p></li>
+<li><p>modèle inverse : A2 est à GAUCHE du vecteur A1-&gt;P (bras gauche « coude à gauche »)
+et A4 est à DROITE du vecteur A5-&gt;A3 (bras droit « coude à droite »).</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="five_bars_kinematics.kinematics.Geometry">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">five_bars_kinematics.kinematics.</span></span><span class="sig-name descname"><span class="pre">Geometry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">l0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">l1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">l2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">l3</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">l4</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pen_dx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pen_dy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#five_bars_kinematics.kinematics.Geometry" title="Lien vers cette définition"></a></dt>
+<dd><p>Paramètres géométriques (m). Voir five_bars_description/config/geometry.yaml.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="five_bars_kinematics.kinematics.forward_kinematics">
+<span class="sig-prename descclassname"><span class="pre">five_bars_kinematics.kinematics.</span></span><span class="sig-name descname"><span class="pre">forward_kinematics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q4</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geometry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#five_bars_kinematics.kinematics.Geometry" title="five_bars_kinematics.kinematics.Geometry"><span class="pre">Geometry</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#five_bars_kinematics.kinematics.forward_kinematics" title="Lien vers cette définition"></a></dt>
+<dd><p>Modèle géométrique direct.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>q1</strong> – angle absolu du bras gauche (rad)</p></li>
+<li><p><strong>q4</strong> – angle absolu du bras droit (rad)</p></li>
+<li><p><strong>geometry</strong> – paramètres géométriques</p></li>
+</ul>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p>(x, y) de la pointe du stylo dans R0 (m), ou None si la chaîne ne
+peut pas se fermer pour ces angles (<a href="#id5"><span class="problematic" id="id6">|A2A4|</span></a> &gt; l2 + l3 ou &lt; <a href="#id7"><span class="problematic" id="id8">|l2 - l3|</span></a>).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="five_bars_kinematics.kinematics.inverse_kinematics">
+<span class="sig-prename descclassname"><span class="pre">five_bars_kinematics.kinematics.</span></span><span class="sig-name descname"><span class="pre">inverse_kinematics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geometry</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#five_bars_kinematics.kinematics.Geometry" title="five_bars_kinematics.kinematics.Geometry"><span class="pre">Geometry</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#five_bars_kinematics.kinematics.inverse_kinematics" title="Lien vers cette définition"></a></dt>
+<dd><p>Modèle géométrique inverse.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> – abscisse de la pointe du stylo dans R0 (m)</p></li>
+<li><p><strong>y</strong> – ordonnée de la pointe du stylo dans R0 (m)</p></li>
+<li><p><strong>geometry</strong> – paramètres géométriques</p></li>
+</ul>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p>(q1, q4) en rad, dans ]-pi, pi], ou None si le point n’est pas atteignable.</p>
+</dd>
+</dl>
+<p>Indice : le stylo étant rigidement lié à link2, la chaîne A1 -&gt; A2 -&gt; P est un
+bras plan à 2 segments de longueurs l1 et <a href="#id9"><span class="problematic" id="id10">|A2P|</span></a>. Une fois A2 trouvé, on en déduit
+A3, puis A4 (et q4) par la chaîne droite A5 -&gt; A4 -&gt; A3.</p>
+</dd></dl>
+
+<p id="module-five_bars_mujoco.sim">Simulation MuJoCo du système 5 barres (sans dépendance ROS).</p>
+<dl class="simple">
+<dt>Conventions (voir five_bars_description/config/geometry.yaml) :</dt><dd><ul class="simple">
+<li><p>repère R0 : origine A1, x0 vers A5, z0 vers le haut ;</p></li>
+<li><p>q1 = valeur de joint_q1 = angle ABSOLU du bras gauche (A1A2) par rapport à x0 ;</p></li>
+<li><p>q4 = valeur de joint_q4 = angle ABSOLU du bras droit  (A5A4) par rapport à x0 ;</p></li>
+<li><p>joint_A2, joint_A4 : pivots passifs (angles relatifs) ;</p></li>
+<li><p>la boucle est fermée en A3 par une contrainte d’égalité MuJoCo (connect).</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="five_bars_mujoco.sim.FiveBarsGeometry">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">five_bars_mujoco.sim.</span></span><span class="sig-name descname"><span class="pre">FiveBarsGeometry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">l0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">l1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">l2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">l3</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">l4</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pen_dx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pen_dy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#five_bars_mujoco.sim.FiveBarsGeometry" title="Lien vers cette définition"></a></dt>
+<dd><p>Paramètres géométriques (m) extraits du modèle MuJoCo — source de vérité des tests.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="five_bars_mujoco.sim.FiveBarsSim">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">five_bars_mujoco.sim.</span></span><span class="sig-name descname"><span class="pre">FiveBarsSim</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_speed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">6.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#five_bars_mujoco.sim.FiveBarsSim" title="Lien vers cette définition"></a></dt>
+<dd><p>Encapsule un modèle MuJoCo du 5 barres : commande (q1, q4), pas de simulation, états.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="five_bars_mujoco.sim.FiveBarsSim.DEFAULT_MAX_SPEED">
+<span class="sig-name descname"><span class="pre">DEFAULT_MAX_SPEED</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">6.0</span></em><a class="headerlink" href="#five_bars_mujoco.sim.FiveBarsSim.DEFAULT_MAX_SPEED" title="Lien vers cette définition"></a></dt>
+<dd><p>vitesse maximale des servos (rad/s) — AX-12A à vide : 59 tr/min ≈ 6.2 rad/s</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="five_bars_mujoco.sim.FiveBarsSim.closure_velocities">
+<span class="sig-name descname"><span class="pre">closure_velocities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dq1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dq4</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#five_bars_mujoco.sim.FiveBarsSim.closure_velocities" title="Lien vers cette définition"></a></dt>
+<dd><p>Vitesses des pivots passifs (joint_A2, joint_A4) compatibles avec la fermeture.</p>
+<p>La contrainte de fermeture s’écrit J_a dq_a + J_p dq_p = 0 (vitesse relative
+nulle des sites A3), d’où dq_p = -J_p^+ J_a dq_a. À appeler après solve_closure().</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="five_bars_mujoco.sim.FiveBarsSim.command">
+<span class="sig-name descname"><span class="pre">command</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#five_bars_mujoco.sim.FiveBarsSim.command" title="Lien vers cette définition"></a></dt>
+<dd><p>Dernière consigne demandée (cible).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="five_bars_mujoco.sim.FiveBarsSim.pen_position">
+<span class="sig-name descname"><span class="pre">pen_position</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">numpy.ndarray</span></span></span><a class="headerlink" href="#five_bars_mujoco.sim.FiveBarsSim.pen_position" title="Lien vers cette définition"></a></dt>
+<dd><p>Position (x, y, z) de la pointe du stylo dans R0 (m).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="five_bars_mujoco.sim.FiveBarsSim.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#five_bars_mujoco.sim.FiveBarsSim.reset" title="Lien vers cette définition"></a></dt>
+<dd><p>Remet la simulation dans la configuration “home” (assemblage CAO), chaîne refermée.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="five_bars_mujoco.sim.FiveBarsSim.set_command">
+<span class="sig-name descname"><span class="pre">set_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q4</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#five_bars_mujoco.sim.FiveBarsSim.set_command" title="Lien vers cette définition"></a></dt>
+<dd><p>Consigne de position des deux servos (rad, angles absolus). Saturée aux débattements.</p>
+<p>La consigne effectivement appliquée aux actionneurs rejoint cette cible à
+<code class="docutils literal notranslate"><span class="pre">max_speed</span></code> rad/s au plus (comme le “moving speed” d’un Dynamixel).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="five_bars_mujoco.sim.FiveBarsSim.settle">
+<span class="sig-name descname"><span class="pre">settle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q4</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ramp_time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hold_time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vel_tol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">5.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#five_bars_mujoco.sim.FiveBarsSim.settle" title="Lien vers cette définition"></a></dt>
+<dd><p>Simulation (dynamique) jusqu’à l’équilibre sur la consigne (q1, q4).</p>
+<p>La consigne est interpolée linéairement pendant <code class="docutils literal notranslate"><span class="pre">ramp_time</span></code> pour suivre
+continûment la branche d’assemblage courante. Renvoie True si l’équilibre
+est atteint (vitesses &lt; vel_tol rad/s).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="five_bars_mujoco.sim.FiveBarsSim.solve_closure">
+<span class="sig-name descname"><span class="pre">solve_closure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q4</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_iter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">50</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#five_bars_mujoco.sim.FiveBarsSim.solve_closure" title="Lien vers cette définition"></a></dt>
+<dd><p>Résout la fermeture de chaîne : (q1, q4) imposés, calcule les pivots passifs.</p>
+<p>Méthode de Newton (moindres carrés) sur les angles passifs, en utilisant le
+modèle MuJoCo pour la cinématique des sites A3 (positions + jacobiennes).
+Part de la configuration courante (garde donc la branche d’assemblage).
+Modifie data.qpos et met les vitesses à zéro. Renvoie True si convergé.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="five_bars_mujoco.sim.FiveBarsSim.step">
+<span class="sig-name descname"><span class="pre">step</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#five_bars_mujoco.sim.FiveBarsSim.step" title="Lien vers cette définition"></a></dt>
+<dd><p>Avance la simulation de n pas (en appliquant la limitation de vitesse de consigne).</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="five_bars_mujoco.sim.configure_viewer_camera">
+<span class="sig-prename descclassname"><span class="pre">five_bars_mujoco.sim.</span></span><span class="sig-name descname"><span class="pre">configure_viewer_camera</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cam</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#five_bars_mujoco.sim.configure_viewer_camera" title="Lien vers cette définition"></a></dt>
+<dd><p>Cadre la caméra libre du viewer MuJoCo sur le mécanisme (vue de dessus inclinée).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="five_bars_mujoco.sim.default_model_path">
+<span class="sig-prename descclassname"><span class="pre">five_bars_mujoco.sim.</span></span><span class="sig-name descname"><span class="pre">default_model_path</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#five_bars_mujoco.sim.default_model_path" title="Lien vers cette définition"></a></dt>
+<dd><p>Chemin du MJCF : $FIVE_BARS_MJCF, sinon le paquet ROS installé, sinon l’arbre source.</p>
+</dd></dl>
+
+<p id="module-five_bars_mujoco.topics">Noms des topics partagés par le simulateur, l’IHM, ros2_control et le state updater.</p>
+<dl>
+<dt>IHM curseurs ──┐</dt><dd><p>├──&gt; COMMAND_TOPIC (std_msgs/Float64MultiArray, data = [q1, q4] en rad)</p>
+</dd>
+<dt>ros2_control ──┘          │   (hardware interface five_bars_hardware/MujocoTopicSystem, write())</dt><dd><blockquote>
+<div><p>v</p>
+</div></blockquote>
+<dl class="simple">
+<dt>five_bars_sim_node (MuJoCo)</dt><dd><p>│
+├──&gt; SIM_ACTUATED_STATE_TOPIC (sensor_msgs/JointState : joint_q1, joint_q4)
+│        └──&gt; hardware interface read() ──&gt; joint_state_broadcaster
+│                 └──&gt; /joint_state_broadcaster/joint_states
+└──&gt; SIM_FULL_STATE_TOPIC (vérité terrain, toutes les liaisons)</p>
+</dd>
+</dl>
+</dd>
+<dt>five_bars_state_updater<span class="classifier">(q1, q4) ──MuJoCo, fermeture de chaîne──&gt; /joint_states complet</span></dt><dd><p>──&gt; robot_state_publisher ──&gt; TF ──&gt; RViz</p>
+</dd>
+</dl>
+<p id="module-five_bars_mujoco.sim_node">ÉTAPE 3 — Simulateur MuJoCo du 5 barres piloté par topic.</p>
+<blockquote>
+<div><p>ros2 run five_bars_mujoco sim_node [–ros-args -p use_viewer:=false]</p>
+</div></blockquote>
+<dl class="simple">
+<dt>Abonnement :</dt><dd><dl class="simple">
+<dt>~command_topic (std_msgs/Float64MultiArray, data = [q1, q4] en rad, angles absolus)</dt><dd><p>-&gt; c’est aussi le topic sur lequel publie le hardware interface ros2_control.</p>
+</dd>
+</dl>
+</dd>
+<dt>Publications (à publish_rate Hz) :</dt><dd><p>~state_topic       (sensor_msgs/JointState) : joint_q1, joint_q4 (position, vitesse, effort)
+~full_state_topic  (sensor_msgs/JointState) : toutes les liaisons (vérité terrain simulée)
+~pen_topic         (geometry_msgs/PointStamped) : pointe du stylo dans le repère “base”</p>
+</dd>
+<dt>Service :</dt><dd><p>~/reset (std_srvs/Trigger) : retour à la configuration “home”.</p>
+</dd>
+</dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="five_bars_mujoco.sim_node.FiveBarsSimNode">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">five_bars_mujoco.sim_node.</span></span><span class="sig-name descname"><span class="pre">FiveBarsSimNode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#five_bars_mujoco.sim_node.FiveBarsSimNode" title="Lien vers cette définition"></a></dt>
+<dd></dd></dl>
+
+<p id="module-five_bars_mujoco.state_updater_node">ÉTAPE 4 — Mise à jour de l’état complet d’une chaîne cinématique fermée avec MuJoCo.</p>
+<blockquote>
+<div><p>ros2 run five_bars_mujoco state_updater [–ros-args -p input_topic:=…]</p>
+</div></blockquote>
+<p>Seuls q1 et q4 sont mesurés (servos). Les pivots passifs A2 et A4 ne le sont pas,
+or robot_state_publisher a besoin de TOUTES les liaisons de l’URDF pour publier
+les TF (et donc afficher link2, link3 et le stylo dans RViz).</p>
+<dl class="simple">
+<dt>Ce nœud :</dt><dd><ol class="arabic simple">
+<li><p>reçoit (q1, q4) sur ~input_topic (sensor_msgs/JointState), par défaut la sortie
+du joint_state_broadcaster de ros2_control ;</p></li>
+<li><p>impose q1, q4 dans SA PROPRE instance du modèle MuJoCo et résout la fermeture
+de chaîne en A3 (Newton sur les angles passifs, jacobiennes MuJoCo), en partant
+de la solution précédente : on reste ainsi sur la même branche d’assemblage ;</p></li>
+<li><p>calcule les vitesses passives (dq_p = -J_p^+ J_a dq_a) ;</p></li>
+<li><p>publie l’état complet sur ~output_topic (/joint_states) et la position du stylo.</p></li>
+</ol>
+</dd>
+</dl>
+<p>Il fonctionne aussi bien avec la simulation qu’avec le vrai robot (Dynamixel).</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="five_bars_mujoco.state_updater_node.StateUpdaterNode">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">five_bars_mujoco.state_updater_node.</span></span><span class="sig-name descname"><span class="pre">StateUpdaterNode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#five_bars_mujoco.state_updater_node.StateUpdaterNode" title="Lien vers cette définition"></a></dt>
+<dd></dd></dl>
+
+<p id="module-five_bars_mujoco.slider_gui_node">ÉTAPE 3 — IHM à curseurs (q1, q4) publiant sur le topic de commande.</p>
+<blockquote>
+<div><p>ros2 run five_bars_mujoco slider_gui</p>
+</div></blockquote>
+<p>C’est l’interface directe de l’étape 1, mais au lieu d’écrire dans MuJoCo elle
+publie [q1, q4] (std_msgs/Float64MultiArray) sur ~command_topic, le topic lu par
+five_bars_sim_node et sur lequel publie aussi le hardware interface ros2_control.</p>
+<p>Pour piloter VIA ros2_control (forward_position_controller), il suffit de changer
+le topic : -p command_topic:=/forward_position_controller/commands (même type).</p>
+<p>Les curseurs ne publient que lorsqu’on les bouge : l’IHM et ros2_control peuvent
+donc cohabiter sur le même topic. Les mesures (q1, q4) sont lues sur ~state_topic.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="five_bars_mujoco.slider_gui_node.SliderGuiNode">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">five_bars_mujoco.slider_gui_node.</span></span><span class="sig-name descname"><span class="pre">SliderGuiNode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#five_bars_mujoco.slider_gui_node.SliderGuiNode" title="Lien vers cette définition"></a></dt>
+<dd></dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="five_bars.html" class="btn btn-neutral float-left" title="Système 5 barres (pantographe porte-stylo) — MuJoCo + ROS 2 Jazzy + ros2_control" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nathan MANUEL, Laura PAEZ, MARING Johan.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
